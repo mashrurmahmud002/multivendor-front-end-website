@@ -8,10 +8,11 @@ import {
   Trash2,
   ArrowRight,
 } from "lucide-react";
-import { useDeleteProductsFromCart, useGetCartLength, useGetCartProducts, useSubtotal } from "../../../Hook";
+import { useDeleteProductsFromCart, useGetCartLength, useGetCartProducts, useGetUpdatedCart, useSubtotal } from "../../../Hook";
 import { AuthContext } from "../../Context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
+import {loadStripe} from '@stripe/stripe-js';
 
 
 const initialCart = [
@@ -40,7 +41,9 @@ const initialCart = [
 export default function CartDropdown({open, setOpen}) {
 
   const [cartItems, setCartItems] = useState(initialCart);
+  const updateCartQuantity = useGetUpdatedCart();
   const navigate = useNavigate();
+  const [count, setCount] = useState(1);
 
   const {user} = useContext(AuthContext);
    const {data:subtotally} = useSubtotal();
@@ -82,19 +85,15 @@ export default function CartDropdown({open, setOpen}) {
     0
   );
 
-  const updateQuantity = (id, amount) => {
-    setCartItems((items) =>
-      items
-        .map((item) =>
-          item.id === id
-            ? {
-                ...item,
-                quantity: item.quantity + amount,
-              }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
+
+    const updateQuantity = (cartId, currentQty, change, availableStock,price) => {
+
+    const newQty = currentQty + change;
+    if(newQty < 0 || newQty > availableStock){
+        return;
+    }
+    updateCartQuantity.mutateAsync({_id:cartId, quantity:newQty, price:price});
+      
   };
 
   const handleDeleteProductFromCart = async(id) => {
@@ -107,6 +106,26 @@ export default function CartDropdown({open, setOpen}) {
       console.log(err);
      
    }
+  }
+
+  const handleMakePayMent = async()=>{
+
+    const stripe = await loadStripe('pk_test_51SBkn5LHRFqc4zMztxYNhncbFz0Y4sTDoc66hdtQyUwbDHcuZEDOwlhg58fo9tQ1NWfW5gLq47H9FZqh2vDpSHIx00NAvAWyfS');
+
+   
+
+    const response = await fetch(`${import.meta.env.VITE_URL}/create-checkout-session`,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify(data)
+
+    });
+
+    const session = await response.json();
+    window.location.href = session.id
+
   }
 
   
@@ -173,6 +192,9 @@ export default function CartDropdown({open, setOpen}) {
                 </div>
               ) : (
                data?.data?.data?.cart?.map((item, index) => {
+                const cartQty = item?.quantity || 1;
+                const price = item?.productId?.price || 0;
+                const availableStock = item?.productId?.quantity || 1;
 
                return item?.userId === user && (
                   <div
@@ -217,7 +239,7 @@ export default function CartDropdown({open, setOpen}) {
                         <div className="flex items-center border border-gray-200">
                           <button
                             onClick={() =>
-                              updateQuantity(item.id, -1)
+                              updateQuantity(item?._id, cartQty, -1, availableStock,item?.productId?.price)
                             }
                             className="p-2 hover:bg-gray-100"
                             aria-label="Decrease quantity"
@@ -226,12 +248,12 @@ export default function CartDropdown({open, setOpen}) {
                           </button>
 
                           <span className="min-w-7 text-center text-xs">
-                            {item?.productId?.quantity}
+                             {item?.quantity}
                           </span>
 
                           <button
                             onClick={() =>
-                              updateQuantity(item.id, 1)
+                              updateQuantity(item?._id, cartQty, 1, availableStock,item?.productId?.price)
                             }
                             className="p-2 hover:bg-gray-100"
                             aria-label="Increase quantity"
@@ -241,7 +263,7 @@ export default function CartDropdown({open, setOpen}) {
                         </div>
 
                         <p className="text-sm font-bold">
-                          ${item?.productId?.price.toFixed(2)}
+                          ${item?.quantity * item?.productId?.price}
                         </p>
                       </div>
                     </div>
@@ -277,8 +299,9 @@ export default function CartDropdown({open, setOpen}) {
 
                <div className="flex flex-col gap-2">
                  <button
-                  onClick={() =>
-                    alert("Connect this button to your checkout page.")
+                  onClick={
+                  handleMakePayMent
+                    
                   }
                   className="flex w-full items-center justify-center gap-2 bg-black px-5 py-4 text-xs font-bold tracking-[0.15em] text-white transition hover:bg-red-600"
                 >

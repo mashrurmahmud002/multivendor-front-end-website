@@ -32,6 +32,8 @@ import VendorDashBoard from './Components/VendorDashBoard/VendorDashBoard'
 import ShopCartLayOut from './LayOut/ShopCartLayOut'
 import ShopCart from './Components/ShopCart/ShopCart'
 import ShopCartProvider from './Components/ShopCartContexTProvider/ShopCartProvider'
+import PaymentSuccess from './Components/PaymentTransaction/Success'
+import PaymentCancel from './Components/PaymentTransaction/PaymentCancel'
 
 
 
@@ -51,6 +53,8 @@ function App() {
           <Route path='/vendor-login' element={<VendorLogin/>}/>
           <Route path='/sell-on-markerto' element={<VendorProgram/>}/>
           <Route path='/new-arrivals' element={<ShopCateGoryContextProvider><NewArrivals/></ShopCateGoryContextProvider>}/>
+          <Route path="/success" element={<PaymentSuccess/>}/>
+          <Route path='/cancel' element={<PaymentCancel/>}/>
         
            
         </Route>
