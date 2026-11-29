@@ -7,7 +7,7 @@ import { AuthContext } from "../../Context/AuthContext";
 import CartDropdown from "../CartDropDown/CartDropDown";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 import { set } from "zod";
-import { useGetCartLength } from "../../../Hook";
+import { useGetCartLength, } from "../../../Hook";
 
 
 
@@ -126,10 +126,8 @@ const Header = () => {
   const [searchBox, setSearchBox] = useState([]);
   const {user, setUser, loading, setLoading} = useContext(AuthContext);
   const [open, setOpen] = useState(false);
+
  
-
-  
-
  
  
 

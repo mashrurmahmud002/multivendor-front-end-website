@@ -202,9 +202,10 @@ export const getProducts = async()=>{
 
 
         export const addtoCart = async(data)=>{
-
+          console.log("I am here to add cart")
            try{
              const response = await cartInstance.post('/add-to-cart', data);
+             console.log("I am here to add cart")
             if(response){
                 toast.success('Product added to cart', {
                 position: 'top-right',
@@ -221,6 +222,18 @@ export const getProducts = async()=>{
              
            }
 
+
+        }
+
+        export const subtotal = async()=>{
+            try{
+                const response = await cartInstance.get('/get-subtotal');
+                return response
+                
+            }catch(err){
+                console.log(err);
+
+            }
 
         }
 

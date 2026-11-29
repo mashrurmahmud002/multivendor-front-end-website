@@ -8,7 +8,7 @@ import {
   Trash2,
   ArrowRight,
 } from "lucide-react";
-import { useDeleteProductsFromCart, useGetCartLength, useGetCartProducts } from "../../../Hook";
+import { useDeleteProductsFromCart, useGetCartLength, useGetCartProducts, useSubtotal } from "../../../Hook";
 import { AuthContext } from "../../Context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
@@ -43,6 +43,11 @@ export default function CartDropdown({open, setOpen}) {
   const navigate = useNavigate();
 
   const {user} = useContext(AuthContext);
+   const {data:subtotally} = useSubtotal();
+  
+  
+    
+    const totalAmount = subtotally?.data?.data?.subtotal;
   
 
  
@@ -260,7 +265,7 @@ export default function CartDropdown({open, setOpen}) {
                   </span>
 
                   <span className="text-lg font-bold">
-                    
+                    ${totalAmount.toFixed(2)}
                   </span>
                 </div>
 

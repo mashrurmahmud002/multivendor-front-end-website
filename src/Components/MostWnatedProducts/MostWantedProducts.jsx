@@ -23,10 +23,10 @@ const MostWanted = () => {
   const createCartItem = useCreateAddtoCardProducts();
 
 
-  const handleAddtoCart = async(userId, productId) => {
+  const handleAddtoCart = async(userId, productId,price) => {
     
     try{
-       const response = await  createCartItem.mutateAsync({userId:userId, productId:productId});
+       const response = await  createCartItem.mutateAsync({userId:userId, productId:productId,price:price});
         
         
     }catch(err){
@@ -209,7 +209,7 @@ const MostWanted = () => {
                 </div>
 
                 <button
-                onClick={() => handleAddtoCart(user,product._id)}
+                onClick={() => handleAddtoCart(user,product._id,product?.price)}
                   className="
                     h-[24px]
                     min-w-[147px]

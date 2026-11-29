@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { addtoCart, cartLength, createOrders, deleteProductsFromCart, getCartItems, getNewProductsByQuery, getProducts, getProductsByPagination, getProductsInfo, getQueryProducts, updateCartQuantity, vendorGroups } from "./Api"
+import { addtoCart, cartLength, createOrders, deleteProductsFromCart, getCartItems, getNewProductsByQuery, getProducts, getProductsByPagination, getProductsInfo, getQueryProducts, subtotal, updateCartQuantity, vendorGroups } from "./Api"
 
 
 
@@ -57,6 +57,15 @@ export const useDeleteProductsFromCart = ()=>{
       queryClient.invalidateQueries(['getCartProducts']);
     },
   })
+}
+
+export const useSubtotal = ()=>{
+    return useQuery({
+        queryKey:['getSubtotal'],
+        queryFn:async()=>{
+          return  await subtotal()
+        }
+    })
 }
 
 

@@ -136,7 +136,7 @@ const ShoppingCartItems = () => {
             const cartQty = product?.quantity || 1;
             const price = product?.productId?.price || 0;
             const availableStock = product?.productId?.quantity || 1;
-            return (
+            return product?.userId === user && (
              <div
             key={index}
             className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_0.7fr] items-center gap-5 md:gap-0 px-5 py-7 border-b border-black"
@@ -253,7 +253,7 @@ const ShoppingCartItems = () => {
       </div>
 
       {/* Empty Cart */}
-      {products.length === 0 && (
+      {products?.length === 0 && (
         <div className="py-16 text-center">
           <h2 className="text-2xl font-bold">
             Your cart is empty
