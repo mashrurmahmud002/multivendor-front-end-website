@@ -260,7 +260,7 @@ export default function CartDropdown({open, setOpen}) {
                   </span>
 
                   <span className="text-lg font-bold">
-                    ${subtotal.toFixed(2)}
+                    
                   </span>
                 </div>
 
