@@ -1,52 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Heart, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useGetWishList } from "../../../Hook";
+import { useDeleteWishList, useGetWishList } from "../../../Hook";
+import { AuthContext } from "../../Context/AuthContext";
 
 // ডামি ডাটা — পরে API থেকে আসা wishlist ডাটা দিয়ে বদলে নেবেন
-const DUMMY_WISHLIST = [
-  {
-    _id: "p1",
-    title: "Classic Leather Jacket",
-    brand: "Urban Co",
-    price: 4500,
-    comparePrice: 5800,
-    image:
-      "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200&q=60",
-  },
-  {
-    _id: "p2",
-    title: "Running Sneakers Pro",
-    brand: "Stride",
-    price: 3200,
-    comparePrice: null,
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=60",
-  },
-  {
-    _id: "p3",
-    title: "Minimal Analog Watch",
-    brand: "Tempo",
-    price: 6800,
-    comparePrice: 7500,
-    image:
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=60",
-  },
-  {
-    _id: "p4",
-    title: "Canvas Backpack",
-    brand: "Nomad",
-    price: 2100,
-    comparePrice: null,
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=60",
-  },
-];
+
 
 const WishlistDropdown = () => {
   const [open, setOpen] = useState(false);
-  const [items, setItems] = useState(DUMMY_WISHLIST);
+  const deleteWishList = useDeleteWishList();
   const wrapperRef = useRef(null);
+
+  const {user} = useContext(AuthContext);
+
+  console.log(user)
 
   const {data} = useGetWishList();
 
@@ -73,8 +41,16 @@ const WishlistDropdown = () => {
     };
   }, []);
 
-  const removeItem = (id) => {
-    setItems((prev) => prev.filter((item) => item._id !== id));
+  const removeItem = async(id) => {
+
+    try{
+       const response = deleteWishList.mutateAsync(id);
+       return response;
+
+    }catch(err){
+       console.log(err)
+    }
+    
   };
 
   return (
@@ -101,7 +77,7 @@ const WishlistDropdown = () => {
       >
         <Heart size={15} strokeWidth={1.5} />
 
-        {items.length > 0 && (
+        {getWishList.length > 0 && (
           <span
             className="
               absolute
@@ -119,7 +95,7 @@ const WishlistDropdown = () => {
               text-white
             "
           >
-            {items.length}
+            {getWishList.length}
           </span>
         )}
       </button>
@@ -152,12 +128,12 @@ const WishlistDropdown = () => {
             Wishlist
           </h3>
           <span className="text-[10px] text-gray-500">
-            {items.length} {items.length === 1 ? "item" : "items"}
+            {getWishList.length} {getWishList.length === 1 ? "item" : "items"}
           </span>
         </div>
 
         {/* List */}
-        {items.length === 0 ? (
+        {getWishList.length === 0 ? (
           <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
             <Heart size={22} strokeWidth={1.2} className="text-gray-400" />
             <p className="text-[12px] font-semibold">Your wishlist is empty</p>
@@ -167,7 +143,10 @@ const WishlistDropdown = () => {
           </div>
         ) : (
           <ul className="max-h-[320px] divide-y divide-black/10 overflow-y-auto">
-            {getWishList?.map((item) => (
+            {getWishList?.map((item) => {
+              
+              
+              return item?.userId === user && (
               <li
                 key={item._id}
                 className="group/item flex gap-3 p-3 transition hover:bg-[#f5f5f5]"
@@ -209,7 +188,7 @@ const WishlistDropdown = () => {
                 </div>
 
                 <button
-                  onClick={() => removeItem(item._id)}
+                  onClick={() => removeItem(item?._id)}
                   aria-label={`Remove ${item.title}`}
                   className="
                     flex
@@ -229,12 +208,12 @@ const WishlistDropdown = () => {
                   <X size={11} strokeWidth={1.8} />
                 </button>
               </li>
-            ))}
+            )})}
           </ul>
         )}
 
         {/* Footer */}
-        {items.length > 0 && (
+        {getWishList.length > 0 && (
           <div className="border-t border-black p-3">
             <Link
               to="/wishlist"

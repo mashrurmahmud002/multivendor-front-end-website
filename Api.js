@@ -398,6 +398,27 @@ export const getProducts = async()=>{
                 
             }
          }
+
+
+         export const deleteWishList = async(data)=>{
+            console.log(data, "from wishlist delete")
+            try{
+
+                const response = await wishListInstace.delete(`/wishlist/${data}`);
+                if(response){
+                     toast.success("Product on wishList deleted successfully",{
+                        position:'top-right'
+                     })
+                }
+
+            }catch(err){
+                console.log(err)
+                 toast.error('Something went wrong', {
+                    position: 'top-right',
+                })
+
+            }
+         }
         
 
  
