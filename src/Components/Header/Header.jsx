@@ -8,6 +8,7 @@ import CartDropdown from "../CartDropDown/CartDropDown";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 import { set } from "zod";
 import { useGetCartLength, } from "../../../Hook";
+import WishlistDropdown from "../WishList/WishListDropdown";
 
 
 
@@ -340,11 +341,10 @@ useEffect(() => {
             aria-label="Wishlist"
             className={`group hidden h-10 items-center gap-2 px-2 sm:flex ${focusRing}`}
           >
-            <Heart
-              size={20}
-              strokeWidth={1.5}
-              className="transition group-hover:fill-black"
-            />
+            
+            {
+              <WishlistDropdown/>
+            }
             <span className="hidden text-[10px] font-semibold tracking-[1.5px] xl:block">
               WISHLIST
             </span>

@@ -110,7 +110,7 @@ export default function CartDropdown({open, setOpen}) {
 
   const handleMakePayMent = async()=>{
 
-    const stripe = await loadStripe('pk_test_51SBkn5LHRFqc4zMztxYNhncbFz0Y4sTDoc66hdtQyUwbDHcuZEDOwlhg58fo9tQ1NWfW5gLq47H9FZqh2vDpSHIx00NAvAWyfS');
+    const stripe = await loadStripe(import.meta.env.VITE_PUBLISHABLE_KEY);
 
    
 

@@ -1,5 +1,5 @@
 import axios from "axios"
-import { authInstance, axiosInstance, cartInstance, orderInstance, productInstance, vendorAuthInstance } from "./client"
+import { authInstance, axiosInstance, cartInstance, orderInstance, productInstance, vendorAuthInstance, wishListInstace } from "./client"
 import Swal from "sweetalert2";
 import { toast } from "react-toastify";
 
@@ -71,6 +71,40 @@ export const loginUser = async(data)=>{
         })
     }
 }
+
+export const getWishList = async()=>{
+      try{
+        const response = await wishListInstace.get("/wishlist");
+        
+        return response
+    }catch(error){
+       
+        console.log(error)
+      
+    }
+
+}
+
+export const toogleWishList = async(data)=>{
+     try{
+        const response =  await wishListInstace.post("/wishlist/toggle", data);
+        if(response){
+             
+             toast.success('Product added to WishList', {
+                position: 'top-right',
+              });
+            
+        }
+        return response
+     }catch(err){
+        console.log(err);
+         toast.error('Something went wrong', {
+             position: 'top-right',
+        });
+     }
+}
+
+
 
 
 export const getProducts = async()=>{

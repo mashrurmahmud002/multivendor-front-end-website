@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { addtoCart, cartLength, createOrders, deleteProductsFromCart, getCartItems, getNewProductsByQuery, getProducts, getProductsByPagination, getProductsInfo, getQueryProducts, subtotal, updateCartQuantity, vendorGroups } from "./Api"
+import { addtoCart, cartLength, createOrders, deleteProductsFromCart, getCartItems, getNewProductsByQuery, getProducts, getProductsByPagination, getProductsInfo, getQueryProducts, getWishList, subtotal, toogleWishList, updateCartQuantity, vendorGroups } from "./Api"
 
 
 
@@ -66,6 +66,15 @@ export const useSubtotal = ()=>{
           return  await subtotal()
         }
     })
+}
+
+export const useGetWishList = ()=>{
+  return useQuery({
+    queryKey:['getWishList'],
+    queryFn:async()=>{
+        return await getWishList()
+    }
+  })
 }
 
 
@@ -140,6 +149,19 @@ export const useCreateAddtoCardProducts = ()=>{
     })
     
    
+}
+
+export const useToggleWishLList = ()=>{
+  const queryClient = useQueryClient()
+   return useMutation({
+    mutationFn:async(data)=>{
+       return  toogleWishList(data)
+    },
+    onSuccess:()=>{
+      queryClient.invalidateQueries(['getWishList'])
+    }
+     
+   })
 }
 
 

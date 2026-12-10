@@ -53,3 +53,11 @@ export const orderInstance = axios.create({
     withCredentials: true
 })
 
+export const wishListInstace = axios.create({
+    baseURL:import.meta.env.VITE_WISHLIST,
+    headers:{
+         "Content-Type": "application/json",
+    },
+    withCredentials:true
+})
+
