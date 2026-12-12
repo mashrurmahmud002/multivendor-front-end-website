@@ -32,14 +32,14 @@ const MostWanted = () => {
     wishLister.map((item) => `${getId(item?.userId)}_${getId(item?.productId)}`)
   );
 
-  console.log("user:", user);
-  console.log("wishLister:", wishLister);
+  
+  
 
   const toggleWishlistClicker = async (id) => {
     try {
       await createWishList.mutateAsync({ productId: id });
     } catch (err) {
-      console.log(err);
+      
     }
   };
 
@@ -99,7 +99,7 @@ const MostWanted = () => {
           const key = `${getId(user)}_${getId(product._id)}`;
           
           const liked = wishedKeys.has(key);
-          console.log(liked,"this is liked")
+          
 
           return (
             <article

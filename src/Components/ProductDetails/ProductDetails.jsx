@@ -87,10 +87,10 @@ const ProductDetails = () => {
 
     //   })
 
-    //   console.log(response,"response from product details to order box");
+    //   
 
     // }catch(err){
-    //   console.log(err)
+    //   
 
     // }
 
@@ -111,7 +111,7 @@ const ProductDetails = () => {
   }
 
 
- console.log(totalAmount)
+ 
   
  const handleOrders = async(id, addQuantity)=>{
 
@@ -141,9 +141,9 @@ const ProductDetails = () => {
 
     });
 
-    console.log(response);
+    
   }catch(err){
-     console.log(err)
+     
   }
 
 

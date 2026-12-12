@@ -1,6 +1,6 @@
 export default function PageHeader() {
   return (
-    <header className="flex items-end justify-between bg-white px-6 py-6 font-sans">
+    <header className="flex items-end justify-between shadow-lg bg-white px-6 py-6 font-sans">
       {/* Left side: breadcrumb, title, description */}
       <div>
         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-600">

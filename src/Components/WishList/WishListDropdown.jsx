@@ -14,13 +14,13 @@ const WishlistDropdown = () => {
 
   const {user} = useContext(AuthContext);
 
-  console.log(user)
+  
 
   const {data} = useGetWishList();
 
   const getWishList = data?.data?.items || [];
 
-  console.log(getWishList)
+  
 
 
   // বাইরে ক্লিক করলে বা Esc চাপলে বন্ধ হবে
@@ -48,7 +48,7 @@ const WishlistDropdown = () => {
        return response;
 
     }catch(err){
-       console.log(err)
+       
     }
     
   };

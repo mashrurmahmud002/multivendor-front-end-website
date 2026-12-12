@@ -34,6 +34,8 @@ import ShopCart from './Components/ShopCart/ShopCart'
 import ShopCartProvider from './Components/ShopCartContexTProvider/ShopCartProvider'
 import PaymentSuccess from './Components/PaymentTransaction/Success'
 import PaymentCancel from './Components/PaymentTransaction/PaymentCancel'
+import UserLayOut from './LayOut/UserLayOut'
+import User_dashboard from './Components/User_Account/User_dashboard'
 
 
 
@@ -88,13 +90,15 @@ function App() {
         <Route path="/vendor-dashboard" element={<VendorDashBoard/>}/>
 
          </Route>
-         <Route path='/dashboard'>
-
+         <Route path='/user-dashboard' element={<UserLayOut/>}>
+         <Route path='/user-dashboard/user' element={<User_dashboard/>} />
+        
          </Route>
 
          <Route path="/shop-cart" element={<ShopCartProvider><ShopCartLayOut/></ShopCartProvider>}>
           
           <Route path='/shop-cart' element={<ShopCart/>}/>
+          
          
          </Route>
       </Routes>

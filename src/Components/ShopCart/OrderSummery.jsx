@@ -34,7 +34,7 @@ const OrderSummary = ({
   };
 
   const handleCheckout = () => {
-    console.log("Proceeding to checkout...");
+    
   };
 
   return (

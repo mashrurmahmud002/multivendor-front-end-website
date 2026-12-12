@@ -79,7 +79,7 @@ export const getWishList = async()=>{
         return response
     }catch(error){
        
-        console.log(error)
+        
       
     }
 
@@ -97,7 +97,7 @@ export const toogleWishList = async(data)=>{
         }
         return response
      }catch(err){
-        console.log(err);
+        
          toast.error('Something went wrong', {
              position: 'top-right',
         });
@@ -240,10 +240,10 @@ export const getProducts = async()=>{
 
 
         export const addtoCart = async(data)=>{
-          console.log("I am here to add cart")
+          
            try{
              const response = await cartInstance.post('/add-to-cart', data);
-             console.log("I am here to add cart")
+             
             if(response){
                 toast.success('Product added to cart', {
                 position: 'top-right',
@@ -269,7 +269,7 @@ export const getProducts = async()=>{
                 return response
                 
             }catch(err){
-                console.log(err);
+                
 
             }
 
@@ -281,19 +281,39 @@ export const getProducts = async()=>{
                 const response = await cartInstance.get('/get-user-cart');
                 
                
-                return response
+                return response;
             }catch(err){
+                
                 
             }
         }
+       export const getCartItemsBasedOnUsers = async(data)=>{
+         try{
+            const response = await cartInstance.get(`/get-user-cart-user?userId=${data}`, );
+            return response
 
+         }catch(err){
+            
+
+         }
+       }
+
+       export const getWishLIstBasedOnUsers = async(data)=>{
+        try{
+            const response = await wishListInstace.get(`/wishlist/user?userId=${data}`);
+            return response
+
+        }catch(err){
+            
+        }
+    }
         export const getQueryProducts = async(data)=>{
             
             try{
                 const response = await productInstance.get(`/query-products?category=${data}`);
                 return response;
             }catch(err){
-                console.log(err?.message);
+                
                 
             }
         }
@@ -340,7 +360,7 @@ export const getProducts = async()=>{
                 }
                 return response
             }catch(err){
-              console.log(err);   
+                 
             }
         }
 
@@ -353,7 +373,7 @@ export const getProducts = async()=>{
                 const response = await vendorAuthInstance.get('/get-vendor-store-name');
                 return response
             }catch(err){
-                console.log(err?.message)
+                
                 
             }
         }
@@ -365,8 +385,8 @@ export const getProducts = async()=>{
                 const response = await productInstance.get(`/get-all-products-by-pagnation?page=${data}&category=${category}`);
                 return response
             }catch(err){
-                console.log(err);
-                console.log(err?.message)
+                
+                
                 
             }
          }
@@ -394,14 +414,14 @@ export const getProducts = async()=>{
 
              
 
-                console.log(err);
+                
                 
             }
          }
 
 
          export const deleteWishList = async(data)=>{
-            console.log(data, "from wishlist delete")
+            
             try{
 
                 const response = await wishListInstace.delete(`/wishlist/${data}`);
@@ -412,7 +432,7 @@ export const getProducts = async()=>{
                 }
 
             }catch(err){
-                console.log(err)
+                
                  toast.error('Something went wrong', {
                     position: 'top-right',
                 })

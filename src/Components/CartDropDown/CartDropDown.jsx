@@ -103,7 +103,7 @@ export default function CartDropdown({open, setOpen}) {
      const res = await deleteProduct.mutateAsync(id);
     return res
    }catch(err){
-      console.log(err);
+      
      
    }
   }

@@ -86,7 +86,7 @@ const ShoppingCartItems = () => {
       const res = await deleteCart.mutateAsync(id);
       return res;
     }catch(err){
-       console.log(err);
+       
     }
      
   };

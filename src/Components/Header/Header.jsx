@@ -20,7 +20,7 @@ const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2";
 
 /** Renders a router link for "/paths" and a plain anchor for "#" placeholders. */
-function SmartLink({ to, className, handleLogOut,  children }) {
+function SmartLink({ to, className, handleLogOut,  children, user }) {
   if (to.startsWith("/")) {
     return (
      ( <NavLink
@@ -36,7 +36,9 @@ function SmartLink({ to, className, handleLogOut,  children }) {
   }
   return (
     <>
-     <button onClick={handleLogOut} className={className}>Log out </button>
+     {
+       user ? <button onClick={handleLogOut} className={className}>Log out </button>:""
+     }
     </>
   );
 }
@@ -166,6 +168,7 @@ const utilityLinks = [
   { label: "HELP", to: "/" },
   {label: "Vendor Login", to: "/vendor-login"},
   { label: user ? "LOGOUT" : "LOGIN", to: user ? "" : "/auth/signin" },
+  {label:  user? "Dashboard" :"", to:user?"/user-dashboard/user":""}
 
 ];
 

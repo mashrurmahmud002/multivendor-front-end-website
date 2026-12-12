@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { addtoCart, cartLength, createOrders, deleteProductsFromCart, deleteWishList, getCartItems, getNewProductsByQuery, getProducts, getProductsByPagination, getProductsInfo, getQueryProducts, getWishList, subtotal, toogleWishList, updateCartQuantity, vendorGroups } from "./Api"
+import { addtoCart, cartLength, createOrders, deleteProductsFromCart, deleteWishList, getCartItems, getCartItemsBasedOnUsers, getNewProductsByQuery, getProducts, getProductsByPagination, getProductsInfo, getQueryProducts, getWishList, getWishLIstBasedOnUsers, subtotal, toogleWishList, updateCartQuantity, vendorGroups } from "./Api"
 
 
 
@@ -83,7 +83,7 @@ export const useGetWishList = ()=>{
 
 export const useGetCartLength = (userId)=>{
 
-   console.log(userId, 'userId');
+   
   
     return useQuery({
         queryKey:['getCartProducts', userId],
@@ -115,6 +115,28 @@ export const useGetVendorGroups = ()=>{
         }
     })
 }
+
+export const useGetCartsBasedOnUsers =(data)=>{
+
+   return useQuery({
+     queryKey:['getUserCarts', data],
+     queryFn:async()=>{
+        return await getCartItemsBasedOnUsers(data);
+     },
+     enabled: !!data,
+
+   })
+}
+export const useGetWishListBasedOnUsers =(data)=>{
+
+  return useQuery({
+    queryKey:['getUserWishListUsers', data],
+    queryFn:async()=>{
+       return await getWishLIstBasedOnUsers(data);
+    },
+    enabled: !!data,
+  })
+}    
 
 export const useGetNewProducts = (data)=>{
     

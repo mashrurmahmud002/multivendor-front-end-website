@@ -8,7 +8,7 @@ const totalSaved = 12;
 
 export default function WishlistPanel() {
   return (
-    <section className="w-full max-w-[480px] border border-black bg-white font-sans">
+    <section className="w-full  border border-black bg-white font-sans">
       {/* Header */}
       <div className="border-b border-black px-5 py-5">
         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-600">
