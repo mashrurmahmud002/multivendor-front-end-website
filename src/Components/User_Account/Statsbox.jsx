@@ -3,18 +3,7 @@ import { AuthContext } from "../../Context/AuthContext";
 import { useGetCartsBasedOnUsers, useGetWishListBasedOnUsers } from "../../../Hook";
 
 
-const stats = [
-  {
-    label: "In your cart",
-    value: "04",
-    note: "3 products · 4 units ready for checkout",
-  },
-  {
-    label: "Hearted items",
-    value: "12",
-    note: "Products saved to your wishlist",
-  },
-];
+
 
 export default function StatsBox() {
 

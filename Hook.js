@@ -203,17 +203,17 @@ export const useDeleteWishList = ()=>{
 }
 
 
-export const useGetCartProducts = (userId)=>{
+export const useGetCartProducts = ()=>{
   
 
    return  useQuery({
-    queryKey:['getCartProducts', userId],
+    queryKey:['getCartProducts',],
     queryFn:async()=>{
       const res = await getCartItems();
       
       return res
     },
-    enabled: !!userId,
+    
     staleTime:0
   
 })

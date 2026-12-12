@@ -283,6 +283,7 @@ export const getProducts = async()=>{
                
                 return response;
             }catch(err){
+                console.log(err, 'err');
                 
                 
             }
