@@ -88,6 +88,9 @@ function App() {
         <Route path="/vendor-dashboard" element={<VendorDashBoard/>}/>
 
          </Route>
+         <Route path='/dashboard'>
+
+         </Route>
 
          <Route path="/shop-cart" element={<ShopCartProvider><ShopCartLayOut/></ShopCartProvider>}>
           
