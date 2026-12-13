@@ -5,10 +5,13 @@ import { createUser } from "../../../Api";
 
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../Context/AuthContext";
 
 export default function MarketoSignup() {
   const [showPassword, setShowPassword] = useState(false);
   const [agreed, setAgreed] = useState(false);
+
+  const {user, setUser} = useContext(AuthContext);
   
 
 
@@ -36,6 +39,8 @@ export default function MarketoSignup() {
         showConfirmButton: false,
         timer: 1500,
       });
+      console.log(response);
+      setUser(response?.data?.data?.user);
 
     
 

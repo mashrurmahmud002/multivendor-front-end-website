@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "../../Context/AuthContext";
 
 const menuItems = [
   { id: "overview", label: "Overview" },
@@ -9,6 +10,7 @@ const menuItems = [
 
 export default function AccountSidebar() {
   const [active, setActive] = useState("overview");
+  const {user} = useContext(AuthContext)
 
   return (
     <aside className="w-[200px] min-h-screen bg-black text-white font-sans">
@@ -18,7 +20,7 @@ export default function AccountSidebar() {
           Customer Account
         </p>
         <h2 className="mt-2 text-xl font-extrabold uppercase tracking-tight">
-          Alex Morgan
+          ALEX SMITH
         </h2>
       </div>
 
