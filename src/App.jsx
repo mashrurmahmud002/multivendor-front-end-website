@@ -36,6 +36,7 @@ import PaymentSuccess from './Components/PaymentTransaction/Success'
 import PaymentCancel from './Components/PaymentTransaction/PaymentCancel'
 import UserLayOut from './LayOut/UserLayOut'
 import User_dashboard from './Components/User_Account/User_dashboard'
+import ProtectedRouter from './Components/protectedRouter/ProtectedRouter'
 
 
 
@@ -76,8 +77,8 @@ function App() {
           
         </Route>    
         {/* vendor uploaded product layOut */}
-        <Route path="/vendor-upload-product-form" element={<VendorUplodedProductLayout/>}>
-         <Route path="/vendor-upload-product-form" element={<ProductContextProvider><ProductUploadForm/></ProductContextProvider>}/>
+        <Route path="/vendor-upload-product-form" element={<ProtectedRouter><VendorUplodedProductLayout/></ProtectedRouter>}>
+         <Route path="/vendor-upload-product-form" index element={<ProductUploadForm/>}/>
         </Route>
          {/* auth  */}
          <Route path="/auth" element={<AuthLayOut/>}>
@@ -90,8 +91,9 @@ function App() {
         <Route path="/vendor-dashboard" element={<VendorDashBoard/>}/>
 
          </Route>
-         <Route path='/user-dashboard' element={<UserLayOut/>}>
+         <Route path='/user-dashboard' element={<ProtectedRouter><UserLayOut/></ProtectedRouter>}>
          <Route path='/user-dashboard/user' element={<User_dashboard/>} />
+       
         
          </Route>
 
@@ -99,8 +101,10 @@ function App() {
           
           <Route path='/shop-cart' element={<ShopCart/>}/>
           
+          
          
          </Route>
+         
       </Routes>
      </BrowserRouter>
      </>

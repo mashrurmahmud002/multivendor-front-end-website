@@ -2,9 +2,11 @@ import React from 'react';
 import Header from '../Components/Header/Header';
 import AccountSidebar from '../Components/User_Account/Account_sidebar';
 import PageHeader from '../Components/User_Account/PageHeader';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
+import AccountHeader from '../Components/User_Account/Account_Header';
 
 const UserLayOut = () => {
+    const location = useLocation();
     return (
         <div className="min-h-screen  bg-gray-100 font-sans">
             <Header />
@@ -19,7 +21,10 @@ const UserLayOut = () => {
 
                     {/* Main content */}
                     <div className="flex-1 bg-white ">
-                        <PageHeader />
+                       
+                       {  location.pathname.startsWith('/user-dashboard/account') && <AccountHeader/>}
+                        {  location.pathname.startsWith('/user-dashboard/user') && <PageHeader/>}
+                       
 
                         {/* Child route pages render here */}
                         <div className="p-7">

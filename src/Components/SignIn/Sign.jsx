@@ -1,7 +1,7 @@
 
 import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { loginUser } from "../../../Api";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../Context/AuthContext";
@@ -13,6 +13,9 @@ export default function MarketoLogin() {
   const [remember, setRemember] = useState(false);
 
   const {user, setUser, loading, setLoading} = useContext(AuthContext);
+  const location = useLocation();
+  
+  const from = location.state?.from?.pathname || "/";
 
 
   
@@ -45,7 +48,7 @@ export default function MarketoLogin() {
 
         setUser(response?.data?.data?.user);
         
-           
+         navigate(from, { replace: true });  
        
         navigate("/");
         

@@ -47,10 +47,13 @@ export default function MarketoSignup() {
       navigate("/");
     } catch (err) {
       
+      console.log(err);
+      
     }
   };
 
   const onError = async (data) => {
+    console.log(data);
     
   };
 
