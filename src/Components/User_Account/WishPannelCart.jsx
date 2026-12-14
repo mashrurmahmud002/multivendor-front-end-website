@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../../Context/AuthContext";
 import { useGetWishList } from "../../../Hook";
+import { Link } from "react-router-dom";
 
 const wishlistItems = [
   { id: 1, name: "Raw Denim Selvedge Jacket", brand: "Atelier Nord", price: 295 },
@@ -15,7 +16,7 @@ export default function WishlistPanel() {
   const {data} = useGetWishList();
 
   const getWishlistProducts = data?.data?.items;
-  console.log(getWishlistProducts, 'getWishlistProducts');
+  
 
   return (
     <section className="w-full  border border-black bg-white font-sans">
@@ -48,7 +49,7 @@ export default function WishlistPanel() {
 
             {/* Name + brand */}
             <div className="flex-1">
-              <p className="text-sm font-bold text-black">{item.productId?.title}</p>
+             <Link to={`/shop/product-details/${item.productId?._id}`}><p className="text-sm font-bold text-black">{item.productId?.title}</p></Link>
               <p className="text-[11px] uppercase tracking-[0.15em] text-gray-400">
                 {item.brand}
               </p>

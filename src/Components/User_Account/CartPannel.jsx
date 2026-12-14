@@ -2,6 +2,7 @@ import { User } from "lucide-react";
 import { useGetCartProducts } from "../../../Hook";
 import { useContext } from "react";
 import { AuthContext } from "../../Context/AuthContext";
+import { Link } from "react-router-dom";
 
 const cartItems = [
   { id: 1, name: "Ceramic Pour-Over Set", brand: "Kinfolk Studio", qty: 1, price: 64 },
@@ -47,7 +48,7 @@ export default function CartPanel() {
 
             {/* Name + details */}
             <div className="flex-1">
-              <p className="text-sm font-bold text-black">{item.productId?.title}</p>
+             <Link to={`/shop/product-details/${item.productId?._id}`}><p className="text-sm font-bold text-black">{item.productId?.title}</p></Link>
               <p className="text-[11px] uppercase tracking-[0.15em] text-gray-400">
                 {item.brand} / Qty {String(item.qty).padStart(2, "0")}
               </p>

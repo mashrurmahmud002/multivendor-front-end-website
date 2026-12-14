@@ -37,6 +37,7 @@ import PaymentCancel from './Components/PaymentTransaction/PaymentCancel'
 import UserLayOut from './LayOut/UserLayOut'
 import User_dashboard from './Components/User_Account/User_dashboard'
 import ProtectedRouter from './Components/protectedRouter/ProtectedRouter'
+import PersonalDetails from './Components/User_Account/Personal_details'
 
 
 
@@ -93,6 +94,7 @@ function App() {
          </Route>
          <Route path='/user-dashboard' element={<ProtectedRouter><UserLayOut/></ProtectedRouter>}>
          <Route path='/user-dashboard/user' element={<User_dashboard/>} />
+         <Route path='/user-dashboard/account' element={<PersonalDetails/>} />
        
         
          </Route>

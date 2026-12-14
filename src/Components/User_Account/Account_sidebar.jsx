@@ -1,11 +1,12 @@
 import { useContext, useState } from "react";
 import { AuthContext } from "../../Context/AuthContext";
+import { Link } from "react-router-dom";
 
 const menuItems = [
   { id: "overview", label: "Overview" },
   { id: "cart", label: "Cart", count: "04" },
   { id: "wishlist", label: "Wishlist", count: "12" },
-  { id: "account", label: "Account" },
+  { id: "/user-dashboard/account", label: "Account" },
 ];
 
 export default function AccountSidebar() {
@@ -26,12 +27,12 @@ export default function AccountSidebar() {
 
       {/* Menu */}
       <nav>
-        {menuItems.map((item) => {
+        {menuItems.map((item, index) => {
           const isActive = active === item.id;
 
           return (
             <button
-              key={item.id}
+              key={index}
               onClick={() => setActive(item.id)}
               className={`flex w-full items-center justify-between px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-[0.15em] border-t border-gray-700 last:border-b ${
                 isActive
@@ -39,7 +40,7 @@ export default function AccountSidebar() {
                   : "bg-black text-white hover:bg-gray-900"
               }`}
             >
-              <span>{item.label}</span>
+             <Link to={item.id}> <span>{item.label}</span></Link>
               {item.count && (
                 <span className="text-[11px] font-normal text-gray-400">
                   {item.count}
